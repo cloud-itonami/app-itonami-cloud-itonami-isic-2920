@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-2920
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.bodyshopbiwmanufacture.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-2920")
+  (:iri-base "https://itonami.cloud/ns/body-shop-biw-manufacture#")
+
+  (class :body-shop-biw-manufacture/BodyShellIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:body-shop-biw-manufacture/DomainGovernedArtifact])
+    (:primary-key :body-shop-biw-manufacture/entityId)
+    (:required [:body-shop-biw-manufacture/entityId :body-shop-biw-manufacture/shellSerialNumber :body-shop-biw-manufacture/vehicleModelCode :body-shop-biw-manufacture/intakeTimestamp :body-shop-biw-manufacture/stampingPressId :body-shop-biw-manufacture/isDefectFree])
+    (:invariant "Every BodyShellIntake must have a unique shellSerialNumber and a non-null intakeTimestamp; isDefectFree defaults to false until initial insp")
+    (:meaning "S-form specification for body shell intake records"))
+
+  (class :body-shop-biw-manufacture/MaterialCertificationEvidence
+    (:extends [:kotoba/Resource])
+    (:implements [:body-shop-biw-manufacture/DomainGovernedArtifact])
+    (:primary-key :body-shop-biw-manufacture/entityId)
+    (:required [:body-shop-biw-manufacture/entityId :body-shop-biw-manufacture/jurisdictionCode :body-shop-biw-manufacture/steelGrade :body-shop-biw-manufacture/certificationIssuedAt :body-shop-biw-manufacture/evidenceChecklistComplete :body-shop-biw-manufacture/verificationScore])
+    (:invariant "verificationScore must be in [0.0, 1.0]; evidenceChecklistComplete must be true before certificationIssuedAt is set.")
+    (:meaning "S-form specification for AHSS material certification evidence"))
+
+  (class :body-shop-biw-manufacture/EndOfLineQualityScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:body-shop-biw-manufacture/DomainGovernedArtifact])
+    (:primary-key :body-shop-biw-manufacture/entityId)
+    (:required [:body-shop-biw-manufacture/entityId :body-shop-biw-manufacture/screeningStationId :body-shop-biw-manufacture/dimensionalToleranceDeviation :body-shop-biw-manufacture/weldQualityPassRate :body-shop-biw-manufacture/screeningCompletedAt :body-shop-biw-manufacture/defectCount])
+    (:invariant "weldQualityPassRate must be in [0.0, 1.0]; defectCount must be >= 0; dimensionalToleranceDeviation must be >= 0.0.")
+    (:meaning "S-form specification for end-of-line quality screening results"))
+
+  (class :body-shop-biw-manufacture/RobotStampingPressSimulation
+    (:extends [:kotoba/Resource])
+    (:implements [:body-shop-biw-manufacture/DomainGovernedArtifact])
+    (:primary-key :body-shop-biw-manufacture/entityId)
+    (:required [:body-shop-biw-manufacture/entityId :body-shop-biw-manufacture/simulationEngine :body-shop-biw-manufacture/pressForceTonnes :body-shop-biw-manufacture/springbackAngleDegrees :body-shop-biw-manufacture/simulationRunAt :body-shop-biw-manufacture/isSimulationConverged])
+    (:invariant "isSimulationConverged must be true for springbackAngleDegrees and pressForceTonnes to be considered valid; simulationRunAt must precede any")
+    (:meaning "S-form specification for robot press-forming simulation runs"))
+
+  (class :body-shop-biw-manufacture/BodyInWhiteQualityCertificate
+    (:extends [:kotoba/Resource])
+    (:implements [:body-shop-biw-manufacture/DomainGovernedArtifact])
+    (:primary-key :body-shop-biw-manufacture/entityId)
+    (:required [:body-shop-biw-manufacture/entityId :body-shop-biw-manufacture/certificateNumber :body-shop-biw-manufacture/issuedAt :body-shop-biw-manufacture/issuingAuthority :body-shop-biw-manufacture/overallConformanceScore :body-shop-biw-manufacture/isCertificateActive])
+    (:invariant "overallConformanceScore must be >= the minConformanceScore of the governing StampingGovernorPolicy; isCertificateActive must be true only wh")
+    (:meaning "S-form specification for issued quality certificates"))
+
+  (class :body-shop-biw-manufacture/StampingGovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:body-shop-biw-manufacture/DomainGovernedArtifact])
+    (:primary-key :body-shop-biw-manufacture/entityId)
+    (:required [:body-shop-biw-manufacture/entityId :body-shop-biw-manufacture/policyVersion :body-shop-biw-manufacture/maxDefectThreshold :body-shop-biw-manufacture/minConformanceScore :body-shop-biw-manufacture/policyEffectiveFrom :body-shop-biw-manufacture/isActive])
+    (:invariant "policyVersion must follow semver; minConformanceScore must be in [0.0, 1.0]; maxDefectThreshold must be >= 0; only one policy may be isActiv")
+    (:meaning "S-form specification for stamping governance policies"))
+
+  (relation :body-shop-biw-manufacture/bodyShellHasMaterialCertification
+    (:from :body-shop-biw-manufacture/BodyShellIntake)
+    (:to :body-shop-biw-manufacture/MaterialCertificationEvidence)
+    (:foreign-key :body-shop-biw-manufacture/entityId))
+
+  (relation :body-shop-biw-manufacture/bodyShellHasQualityScreening
+    (:from :body-shop-biw-manufacture/BodyShellIntake)
+    (:to :body-shop-biw-manufacture/EndOfLineQualityScreening)
+    (:foreign-key :body-shop-biw-manufacture/entityId))
+
+  (relation :body-shop-biw-manufacture/qualityScreeningFeedsCertificate
+    (:from :body-shop-biw-manufacture/EndOfLineQualityScreening)
+    (:to :body-shop-biw-manufacture/BodyInWhiteQualityCertificate)
+    (:foreign-key :body-shop-biw-manufacture/entityId))
+
+  (relation :body-shop-biw-manufacture/robotSimulationInformsIntake
+    (:from :body-shop-biw-manufacture/RobotStampingPressSimulation)
+    (:to :body-shop-biw-manufacture/BodyShellIntake)
+    (:foreign-key :body-shop-biw-manufacture/entityId))
+
+  (relation :body-shop-biw-manufacture/governorPolicyGovernsCertificate
+    (:from :body-shop-biw-manufacture/StampingGovernorPolicy)
+    (:to :body-shop-biw-manufacture/BodyInWhiteQualityCertificate)
+    (:foreign-key :body-shop-biw-manufacture/entityId))
+
+  (action :body-shop-biw-manufacture/register-body-shell-intake
+    (:target :body-shop-biw-manufacture/BodyShellIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a newly stamped body-in-white shell into the plant production record with serial number, model code, and stamping press assignment."))
+
+  (action :body-shop-biw-manufacture/verify-material-certification
+    (:target :body-shop-biw-manufacture/MaterialCertificationEvidence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the per-jurisdiction evidence-checklist verification against an AHSS material certification record and updates the verification score."))
+
+  (action :body-shop-biw-manufacture/execute-quality-screening
+    (:target :body-shop-biw-manufacture/EndOfLineQualityScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers dimensional and weld-quality screening at the end-of-line station and records defect counts and tolerance deviations."))
+
+  (action :body-shop-biw-manufacture/run-press-forming-simulation
+    (:target :body-shop-biw-manufacture/RobotStampingPressSimulation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Launches a CAE robot stamping press-forming simulation for a body panel and captures convergence, springback, and press-force results."))
+
+  (action :body-shop-biw-manufacture/issue-quality-certificate
+    (:target :body-shop-biw-manufacture/BodyInWhiteQualityCertificate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates all linked quality screenings and material certifications against the active governor policy, then issues or rejects the Body-in-White Quality Certificate."))
+
+  (action :body-shop-biw-manufacture/update-governor-policy
+    (:target :body-shop-biw-manufacture/StampingGovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Amends defect thresholds, conformance minimums, or jurisdiction requirements in the active stamping governance policy."))
+
+)
