@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BodyInWhiteQualityCertificate } from './BodyInWhiteQualityCertificate.js';
+import type { Isic2920ConceptNode } from './Isic2920ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StampingGovernorPolicy {
+export namespace Isic2920CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'maxDefectThreshold'
-    | 'minConformanceScore'
-    | 'policyEffectiveFrom'
-    | 'policyVersion'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingPolicies: BodyInWhiteQualityCertificate.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic2920ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace StampingGovernorPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace StampingGovernorPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxDefectThreshold'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly maxDefectThreshold: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MinConformanceScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly minConformanceScore: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyEffectiveFrom'
+     *   display name: 'TargetConceptCode'
      */
-    readonly policyEffectiveFrom: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyVersion'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly policyVersion: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace StampingGovernorPolicy {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StampingGovernorPolicy, StampingGovernorPolicy.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2920CrosswalkEdge, Isic2920CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StampingGovernorPolicy.Props = keyof StampingGovernorPolicy.Props,
-  > = $Osdk.Instance<StampingGovernorPolicy, OPTIONS, K>;
+    K extends keyof Isic2920CrosswalkEdge.Props = keyof Isic2920CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic2920CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StampingGovernorPolicy.Props = keyof StampingGovernorPolicy.Props,
+    K extends keyof Isic2920CrosswalkEdge.Props = keyof Isic2920CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StampingGovernorPolicy extends $ObjectTypeDefinition {
+export interface Isic2920CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StampingGovernorPolicy';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2920CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StampingGovernorPolicy.ObjectSet;
-    props: StampingGovernorPolicy.Props;
-    linksType: StampingGovernorPolicy.Links;
-    strictProps: StampingGovernorPolicy.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'StampingGovernorPolicy';
-    description: 'Governance policy governing stamping-press operations, quality thresholds, and certification requirements for the body-shop plant.';
-    displayName: 'Stamping Governor Policy';
+    objectSet: Isic2920CrosswalkEdge.ObjectSet;
+    props: Isic2920CrosswalkEdge.Props;
+    linksType: Isic2920CrosswalkEdge.Links;
+    strictProps: Isic2920CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic2920CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-2920 concepts to external registries.';
+    displayName: 'ISIC-2920 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface StampingGovernorPolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingPolicies: $ObjectMetadata.Link<BodyInWhiteQualityCertificate, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic2920ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface StampingGovernorPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface StampingGovernorPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxDefectThreshold'
+       *   display name: 'OntologyVerificationState'
        */
-      maxDefectThreshold: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MinConformanceScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      minConformanceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyEffectiveFrom'
+       *   display name: 'TargetConceptCode'
        */
-      policyEffectiveFrom: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyVersion'
+       *   display name: 'TargetSchemeCode'
        */
-      policyVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface StampingGovernorPolicy extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.StampingGovernorPolicy';
+    rid: 'ri.Isic2920CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StampingGovernorPolicy = {
+export const Isic2920CrosswalkEdge = {
   type: 'object',
-  apiName: 'StampingGovernorPolicy',
+  apiName: 'Isic2920CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StampingGovernorPolicy',
+    rid: 'ri.Isic2920CrosswalkEdge',
   },
-} satisfies StampingGovernorPolicy & { internalDoNotUseMetadata: { rid: string } } as StampingGovernorPolicy;
+} satisfies Isic2920CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic2920CrosswalkEdge;
